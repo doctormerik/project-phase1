@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify - Savings Goals</title>
+    <link rel="stylesheet" href="goals.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">₹ Trackify</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="budget.html">Budget</a>
+            <a href="goals.html" class="active">Savings Goals</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <a href="home.html" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Savings Goals</h1>
+                <p>Set your financial goals and make your dreams happen.</p>
+            </div>
+
+            <div class="user">
+                <span>Welcome Back!</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <p>Total Savings Goals</p>
+                <h2 id="goalCount">3</h2>
+                <span>Active goals</span>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Target Amount</p>
+                <h2 id="totalTarget">₹1,50,000</h2>
+                <span>Combined target</span>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Amount Saved</p>
+                <h2 id="totalSaved">₹65,000</h2>
+                <span>Current savings</span>
+            </div>
+
+        </section>
+
+        <!-- Goals Section -->
+        <section class="goals-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Financial Goals</h2>
+                    <p>Track your progress toward each goal.</p>
+                </div>
+
+                <button onclick="addGoal()">+ Create New Goal</button>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+
+                <!-- Goal 1 -->
+                <div class="goal-card"
+                     data-target="80000"
+                     data-saved="45000"
+                     data-date="2027-06-30">
+
+                    <div class="goal-icon">💻</div>
+
+                    <div class="goal-info">
+                        <h3>Buy a New Laptop</h3>
+                        <p>Technology</p>
+                    </div>
+
+                    <div class="goal-amount">
+                        <h2>₹45,000</h2>
+                        <span>of ₹80,000</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" style="width:56.25%"></div>
+                    </div>
+
+                    <div class="goal-footer">
+                        <span class="percentage">56% Completed</span>
+                        <span>Target: 30 Jun 2027</span>
+                    </div>
+
+                    <button class="add-money"
+                            onclick="addMoney(this)">+ Add Savings</button>
+                </div>
+
+                <!-- Goal 2 -->
+                <div class="goal-card"
+                     data-target="40000"
+                     data-saved="15000"
+                     data-date="2027-03-31">
+
+                    <div class="goal-icon">📱</div>
+
+                    <div class="goal-info">
+                        <h3>Buy a New Smartphone</h3>
+                        <p>Personal Purchase</p>
+                    </div>
+
+                    <div class="goal-amount">
+                        <h2>₹15,000</h2>
+                        <span>of ₹40,000</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" style="width:37.5%"></div>
+                    </div>
+
+                    <div class="goal-footer">
+                        <span class="percentage">38% Completed</span>
+                        <span>Target: 31 Mar 2027</span>
+                    </div>
+
+                    <button class="add-money"
+                            onclick="addMoney(this)">+ Add Savings</button>
+                </div>
+
+                <!-- Goal 3 -->
+                <div class="goal-card"
+                     data-target="30000"
+                     data-saved="5000"
+                     data-date="2027-12-31">
+
+                    <div class="goal-icon">🏦</div>
+
+                    <div class="goal-info">
+                        <h3>Emergency Fund</h3>
+                        <p>Financial Security</p>
+                    </div>
+
+                    <div class="goal-amount">
+                        <h2>₹5,000</h2>
+                        <span>of ₹30,000</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" style="width:16.67%"></div>
+                    </div>
+
+                    <div class="goal-footer">
+                        <span class="percentage">17% Completed</span>
+                        <span>Target: 31 Dec 2027</span>
+                    </div>
+
+                    <button class="add-money"
+                            onclick="addMoney(this)">+ Add Savings</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips">
+            <h2>💡 Smart Saving Tips</h2>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>Save Regularly</h3>
+                    <p>Set aside a fixed amount every month to reach your goals faster.</p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Track Your Expenses</h3>
+                    <p>Reduce unnecessary spending and direct the savings toward your goals.</p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Set Realistic Targets</h3>
+                    <p>Choose achievable targets and deadlines to stay motivated.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Trackify | Personal Expense Analyzer
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    function formatMoney(amount) {
+        return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function updateGoal(goal) {
+        const target = Number(goal.dataset.target);
+        const saved = Number(goal.dataset.saved);
+
+        const percentage = target > 0
+            ? Math.min((saved / target) * 100, 100)
+            : 0;
+
+        goal.querySelector(".goal-amount h2").textContent =
+            formatMoney(saved);
+
+        goal.querySelector(".goal-amount span").textContent =
+            "of " + formatMoney(target);
+
+        goal.querySelector(".progress-fill").style.width =
+            percentage + "%";
+
+        goal.querySelector(".percentage").textContent =
+            Math.round(percentage) + "% Completed";
+
+        if (saved >= target) {
+            goal.querySelector(".add-money").textContent = "Goal Completed";
+            goal.querySelector(".add-money").disabled = true;
+        }
+    }
+
+    function updateSummary() {
+        const goals = document.querySelectorAll(".goal-card");
+
+        let totalTarget = 0;
+        let totalSaved = 0;
+
+        goals.forEach(goal => {
+            totalTarget += Number(goal.dataset.target);
+            totalSaved += Number(goal.dataset.saved);
+        });
+
+        document.getElementById("goalCount").textContent = goals.length;
+        document.getElementById("totalTarget").textContent =
+            formatMoney(totalTarget);
+        document.getElementById("totalSaved").textContent =
+            formatMoney(totalSaved);
+    }
+
+    function addMoney(button) {
+        const goal = button.closest(".goal-card");
+
+        const amount = Number(
+            prompt("Enter the amount you want to add:")
+        );
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+
+        const target = Number(goal.dataset.target);
+        const saved = Number(goal.dataset.saved);
+
+        if (saved >= target) {
+            alert("This goal is already completed.");
+            return;
+        }
+
+        goal.dataset.saved = Math.min(saved + amount, target);
+
+        updateGoal(goal);
+        updateSummary();
+
+        alert("Savings updated successfully!");
+    }
+
+    function addGoal() {
+        const name = prompt("Enter your savings goal name:");
+        if (!name || !name.trim()) return;
+
+        const target = Number(prompt("Enter your target amount:"));
+
+        if (!Number.isFinite(target) || target <= 0) {
+            alert("Please enter a valid target amount.");
+            return;
+        }
+
+        const date = prompt(
+            "Enter your target date (YYYY-MM-DD):",
+            "2027-12-31"
+        );
+
+        if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+            Number.isNaN(Date.parse(date))) {
+            alert("Please enter a valid date in YYYY-MM-DD format.");
+            return;
+        }
+
+        const goal = document.createElement("div");
+        goal.className = "goal-card";
+        goal.dataset.target = target;
+        goal.dataset.saved = 0;
+        goal.dataset.date = date;
+
+        const safeName = escapeHTML(name.trim());
+
+        goal.innerHTML = `
+            <div class="goal-icon">🎯</div>
+            <div class="goal-info">
+                <h3>${safeName}</h3>
+                <p>Personal Goal</p>
+            </div>
+
+            <div class="goal-amount">
+                <h2>₹0</h2>
+                <span>of ${formatMoney(target)}</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" style="width:0%"></div>
+            </div>
+
+            <div class="goal-footer">
+                <span class="percentage">0% Completed</span>
+                <span>Target: ${date}</span>
+            </div>
+
+            <button class="add-money"
+                    onclick="addMoney(this)">+ Add Savings</button>
+        `;
+
+        document.getElementById("goalGrid").appendChild(goal);
+
+        updateGoal(goal);
+        updateSummary();
+    }
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    document.querySelectorAll(".goal-card").forEach(updateGoal);
+    updateSummary();
+</script>
+
+</body>
+</html>

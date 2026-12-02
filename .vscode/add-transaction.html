@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify | Add Transaction</title>
+    <link rel="stylesheet" href="add-transaction.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <span>Trackify</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="transactions.html">↔ Transactions</a>
+            <a href="analytics.html">◔ Analytics</a>
+            <a href="budget.html">▤ Budget</a>
+            <a href="goals.html">◎ Savings Goals</a>
+        </nav>
+
+        <p class="menu-title">GENERAL</p>
+
+        <nav>
+            <a href="profile.html">♙ Profile</a>
+            <a href="settings.html">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-icon">A</div>
+            <div>
+                <b>Alex Morgan</b>
+                <small>Personal Account</small>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Add Transaction</h2>
+                <p>Record your income and expenses.</p>
+            </div>
+
+            <a href="dashboard.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+
+        <div class="content">
+
+            <!-- Transaction Form -->
+            <section class="form-section">
+
+                <h3>Transaction Details</h3>
+                <p class="description">
+                    Enter the details of your financial activity below.
+                </p>
+
+                <form id="transactionForm">
+
+                    <!-- Transaction Type -->
+                    <label>Transaction Type</label>
+
+                    <div class="type-selection">
+                        <label class="type-option expense-option">
+                            <input type="radio" name="type"
+                                   value="expense" checked>
+                            <span>↗ Expense</span>
+                        </label>
+
+                        <label class="type-option income-option">
+                            <input type="radio" name="type"
+                                   value="income">
+                            <span>↙ Income</span>
+                        </label>
+                    </div>
+
+
+                    <!-- Amount -->
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount"
+                           placeholder="Enter amount"
+                           min="0.01" step="0.01" required>
+
+
+                    <!-- Category -->
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Food & Dining</option>
+                        <option>Transportation</option>
+                        <option>Shopping</option>
+                        <option>Entertainment</option>
+                        <option>Healthcare</option>
+                        <option>Education</option>
+                        <option>Bills & Utilities</option>
+                        <option>Salary</option>
+                        <option>Business</option>
+                        <option>Other</option>
+                    </select>
+
+
+                    <!-- Description -->
+                    <label for="description">Description</label>
+                    <input type="text" id="description"
+                           placeholder="What was this transaction for?"
+                           required>
+
+
+                    <!-- Date -->
+                    <label for="date">Transaction Date</label>
+                    <input type="date" id="date" required>
+
+
+                    <!-- Payment Method -->
+                    <label for="payment">Payment Method</label>
+                    <select id="payment" required>
+                        <option value="">Select Payment Method</option>
+                        <option>Cash</option>
+                        <option>UPI</option>
+                        <option>Debit Card</option>
+                        <option>Credit Card</option>
+                        <option>Bank Transfer</option>
+                    </select>
+
+
+                    <!-- Notes -->
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes"
+                              placeholder="Add any additional information..."
+                              rows="4"></textarea>
+
+
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+                        <button type="reset" class="cancel-btn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="submit-btn">
+                            + Save Transaction
+                        </button>
+                    </div>
+
+                </form>
+
+                <p id="message" class="message"></p>
+
+            </section>
+
+
+            <!-- Side Information -->
+            <aside class="info-section">
+
+                <div class="info-card">
+                    <div class="info-icon">💡</div>
+                    <h3>Smart Money Tip</h3>
+                    <p>
+                        Record your transactions regularly to understand
+                        your spending habits and improve your savings.
+                    </p>
+                </div>
+
+                <div class="info-card summary-card">
+                    <h3>Why Track Expenses?</h3>
+
+                    <div class="info-item">
+                        <span>✓</span>
+                        Monitor daily spending
+                    </div>
+
+                    <div class="info-item">
+                        <span>✓</span>
+                        Manage monthly budgets
+                    </div>
+
+                    <div class="info-item">
+                        <span>✓</span>
+                        Identify unnecessary expenses
+                    </div>
+
+                    <div class="info-item">
+                        <span>✓</span>
+                        Improve saving habits
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer>
+            © 2026 Trackify. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // Set today's date automatically
+    document.getElementById("date").value =
+        new Date().toISOString().split("T")[0];
+
+    // Basic form submission demonstration
+    document.getElementById("transactionForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const amount = document.getElementById("amount").value;
+            const category = document.getElementById("category").value;
+            const description = document.getElementById("description").value;
+
+            const type = document.querySelector(
+                'input[name="type"]:checked'
+            ).value;
+
+            if (Number(amount) <= 0) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+
+            document.getElementById("message").textContent =
+                type.toUpperCase() + " transaction entered successfully!";
+
+            alert(
+                "Transaction Details\n" +
+                "Type: " + type + "\n" +
+                "Amount: ₹" + amount + "\n" +
+                "Category: " + category + "\n" +
+                "Description: " + description
+            );
+
+            this.reset();
+
+            document.getElementById("date").value =
+                new Date().toISOString().split("T")[0];
+        });
+</script>
+
+</body>
+</html>

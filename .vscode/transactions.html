@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify | Transactions</title>
+    <link rel="stylesheet" href="transactions.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <span>Trackify</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="transactions.html" class="active">↔ Transactions</a>
+            <a href="analytics.html">◔ Analytics</a>
+            <a href="budget.html">▤ Budget</a>
+            <a href="goals.html">◎ Savings Goals</a>
+        </nav>
+
+        <p class="menu-title">GENERAL</p>
+
+        <nav>
+            <a href="profile.html">♙ Profile</a>
+            <a href="settings.html">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-icon">A</div>
+            <div>
+                <b>Alex Morgan</b>
+                <small>Personal Account</small>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Transactions</h2>
+                <p>Manage and track all your financial activities.</p>
+            </div>
+
+            <a href="add-transaction.html" class="add-btn">
+                + Add Transaction
+            </a>
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <span>Total Transactions</span>
+                <h2 id="totalCount">8</h2>
+                <small>All recorded activities</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Income</span>
+                <h2 class="income-text" id="totalIncome">₹95,000</h2>
+                <small>Money received</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Expenses</span>
+                <h2 class="expense-text" id="totalExpense">₹19,150</h2>
+                <small>Money spent</small>
+            </div>
+
+        </section>
+
+
+        <!-- Transaction Table -->
+        <section class="transaction-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>All Transactions</h3>
+                    <p>View, search and manage your transactions.</p>
+                </div>
+            </div>
+
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <input type="text" id="searchInput"
+                       placeholder="🔍 Search transactions...">
+
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                </select>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>PAYMENT</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTable">
+
+                        <!-- JavaScript loads transactions here -->
+
+                    </tbody>
+                </table>
+
+                <p id="emptyMessage" class="empty-message"
+                   hidden>No transactions found.</p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Trackify. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+
+<script>
+    // Sample transactions
+    let transactions = [
+        {
+            id: 1,
+            name: "Monthly Salary",
+            category: "Salary",
+            date: "2026-12-01",
+            payment: "Bank Transfer",
+            type: "income",
+            amount: 50000
+        },
+        {
+            id: 2,
+            name: "Food & Dining",
+            category: "Food",
+            date: "2026-12-02",
+            payment: "UPI",
+            type: "expense",
+            amount: 850
+        },
+        {
+            id: 3,
+            name: "Travel Expense",
+            category: "Transport",
+            date: "2026-11-30",
+            payment: "Cash",
+            type: "expense",
+            amount: 1200
+        },
+        {
+            id: 4,
+            name: "Online Shopping",
+            category: "Shopping",
+            date: "2026-11-28",
+            payment: "Debit Card",
+            type: "expense",
+            amount: 2500
+        },
+        {
+            id: 5,
+            name: "Electricity Bill",
+            category: "Bills",
+            date: "2026-11-25",
+            payment: "UPI",
+            type: "expense",
+            amount: 1800
+        },
+        {
+            id: 6,
+            name: "Freelance Payment",
+            category: "Salary",
+            date: "2026-11-20",
+            payment: "Bank Transfer",
+            type: "income",
+            amount: 15000
+        },
+        {
+            id: 7,
+            name: "Movie Tickets",
+            category: "Entertainment",
+            date: "2026-11-18",
+            payment: "UPI",
+            type: "expense",
+            amount: 600
+        },
+        {
+            id: 8,
+            name: "Groceries",
+            category: "Food",
+            date: "2026-11-15",
+            payment: "Cash",
+            type: "expense",
+            amount: 2200
+        }
+    ];
+
+    const table = document.getElementById("transactionTable");
+
+    function formatMoney(amount) {
+        return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function renderTransactions() {
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const type = document.getElementById("typeFilter").value;
+
+        const category = document.getElementById("categoryFilter").value;
+
+        const filtered = transactions.filter(t => {
+
+            const matchesSearch =
+                t.name.toLowerCase().includes(search) ||
+                t.category.toLowerCase().includes(search);
+
+            const matchesType =
+                type === "all" || t.type === type;
+
+            const matchesCategory =
+                category === "all" || t.category === category;
+
+            return matchesSearch && matchesType && matchesCategory;
+        });
+
+        table.innerHTML = "";
+
+        document.getElementById("emptyMessage").hidden =
+            filtered.length !== 0;
+
+        filtered.forEach(t => {
+
+            const row = document.createElement("tr");
+
+            const amountClass =
+                t.type === "income" ? "income-text" : "expense-text";
+
+            const sign = t.type === "income" ? "+" : "-";
+
+            row.innerHTML = `
+                <td><b>${t.name}</b></td>
+                <td>${t.category}</td>
+                <td>${new Date(t.date + "T00:00:00")
+                    .toLocaleDateString("en-IN")}</td>
+                <td>${t.payment}</td>
+                <td>
+                    <span class="type-badge ${t.type}">
+                        ${t.type}
+                    </span>
+                </td>
+                <td class="${amountClass}">
+                    ${sign}${formatMoney(t.amount)}
+                </td>
+                <td>
+                    <button class="delete-btn"
+                        data-id="${t.id}">Delete</button>
+                </td>
+            `;
+
+            table.appendChild(row);
+        });
+
+        updateSummary();
+    }
+
+    function updateSummary() {
+
+        const income = transactions
+            .filter(t => t.type === "income")
+            .reduce((sum, t) => sum + t.amount, 0);
+
+        const expense = transactions
+            .filter(t => t.type === "expense")
+            .reduce((sum, t) => sum + t.amount, 0);
+
+        document.getElementById("totalCount").textContent =
+            transactions.length;
+
+        document.getElementById("totalIncome").textContent =
+            formatMoney(income);
+
+        document.getElementById("totalExpense").textContent =
+            formatMoney(expense);
+    }
+
+    // Search and filters
+    document.getElementById("searchInput")
+        .addEventListener("input", renderTransactions);
+
+    document.getElementById("typeFilter")
+        .addEventListener("change", renderTransactions);
+
+    document.getElementById("categoryFilter")
+        .addEventListener("change", renderTransactions);
+
+    // Delete transaction
+    table.addEventListener("click", function(event) {
+
+        if (event.target.classList.contains("delete-btn")) {
+
+            const id = Number(event.target.dataset.id);
+
+            if (confirm("Are you sure you want to delete this transaction?")) {
+
+                transactions = transactions.filter(t => t.id !== id);
+
+                renderTransactions();
+            }
+        }
+    });
+
+    // Initial display
+    renderTransactions();
+
+</script>
+
+</body>
+</html>

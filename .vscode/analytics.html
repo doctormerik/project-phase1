@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify | Analytics</title>
+    <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <span>Trackify</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="transactions.html">↔ Transactions</a>
+            <a href="analytics.html" class="active">◔ Analytics</a>
+            <a href="budget.html">▤ Budget</a>
+            <a href="goals.html">◎ Savings Goals</a>
+        </nav>
+
+        <p class="menu-title">GENERAL</p>
+
+        <nav>
+            <a href="profile.html">♙ Profile</a>
+            <a href="settings.html">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-icon">A</div>
+            <div>
+                <b>Alex Morgan</b>
+                <small>Personal Account</small>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Expense Analytics</h2>
+                <p>Analyze your spending habits and financial performance.</p>
+            </div>
+
+            <select id="periodFilter">
+                <option value="month">This Month</option>
+                <option value="year">This Year</option>
+            </select>
+        </header>
+
+
+        <!-- Summary -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <span>Total Income</span>
+                <h2 class="income">₹95,000</h2>
+                <small>↗ 8.2% compared to previous period</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Expenses</span>
+                <h2 class="expense">₹19,150</h2>
+                <small>↘ 3.4% compared to previous period</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Net Savings</span>
+                <h2 class="savings">₹75,850</h2>
+                <small>80% of your income</small>
+            </div>
+
+        </section>
+
+
+        <!-- Charts -->
+        <section class="analytics-grid">
+
+            <!-- Monthly Comparison -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Income vs Expenses</h3>
+                        <p>Monthly financial comparison</p>
+                    </div>
+                </div>
+
+                <div class="bar-chart">
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:75%"></div>
+                            <div class="expense-bar" style="height:35%"></div>
+                        </div>
+                        <span>Jul</span>
+                    </div>
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:85%"></div>
+                            <div class="expense-bar" style="height:45%"></div>
+                        </div>
+                        <span>Aug</span>
+                    </div>
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:65%"></div>
+                            <div class="expense-bar" style="height:30%"></div>
+                        </div>
+                        <span>Sep</span>
+                    </div>
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:90%"></div>
+                            <div class="expense-bar" style="height:50%"></div>
+                        </div>
+                        <span>Oct</span>
+                    </div>
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:78%"></div>
+                            <div class="expense-bar" style="height:40%"></div>
+                        </div>
+                        <span>Nov</span>
+                    </div>
+
+                    <div class="bar-column">
+                        <div class="bars">
+                            <div class="income-bar" style="height:95%"></div>
+                            <div class="expense-bar" style="height:42%"></div>
+                        </div>
+                        <span>Dec</span>
+                    </div>
+
+                </div>
+
+                <div class="legend">
+                    <span><i class="income-dot"></i> Income</span>
+                    <span><i class="expense-dot"></i> Expenses</span>
+                </div>
+            </div>
+
+
+            <!-- Category Analysis -->
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Category Breakdown</h3>
+                        <p>Where your money is spent</p>
+                    </div>
+                </div>
+
+                <div class="donut-chart">
+                    <div class="donut-center">
+                        <strong>₹19,150</strong>
+                        <small>Total Expenses</small>
+                    </div>
+                </div>
+
+                <div class="category-list">
+
+                    <div>
+                        <span><i class="food"></i> Food</span>
+                        <b>30%</b>
+                    </div>
+
+                    <div>
+                        <span><i class="transport"></i> Transport</span>
+                        <b>20%</b>
+                    </div>
+
+                    <div>
+                        <span><i class="shopping"></i> Shopping</span>
+                        <b>25%</b>
+                    </div>
+
+                    <div>
+                        <span><i class="bills"></i> Bills</span>
+                        <b>15%</b>
+                    </div>
+
+                    <div>
+                        <span><i class="other"></i> Others</span>
+                        <b>10%</b>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Spending Details -->
+        <section class="panel spending-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Spending Details</h3>
+                    <p>Category-wise expense analysis</p>
+                </div>
+            </div>
+
+            <div class="spending-item">
+                <div class="spending-info">
+                    <span>🍔 Food & Dining</span>
+                    <b>₹5,745</b>
+                </div>
+                <div class="progress">
+                    <div class="food-progress"></div>
+                </div>
+                <small>30% of total expenses</small>
+            </div>
+
+            <div class="spending-item">
+                <div class="spending-info">
+                    <span>🛍️ Shopping</span>
+                    <b>₹4,787</b>
+                </div>
+                <div class="progress">
+                    <div class="shopping-progress"></div>
+                </div>
+                <small>25% of total expenses</small>
+            </div>
+
+            <div class="spending-item">
+                <div class="spending-info">
+                    <span>🚕 Transportation</span>
+                    <b>₹3,830</b>
+                </div>
+                <div class="progress">
+                    <div class="transport-progress"></div>
+                </div>
+                <small>20% of total expenses</small>
+            </div>
+
+            <div class="spending-item">
+                <div class="spending-info">
+                    <span>💡 Bills & Utilities</span>
+                    <b>₹2,872</b>
+                </div>
+                <div class="progress">
+                    <div class="bills-progress"></div>
+                </div>
+                <small>15% of total expenses</small>
+            </div>
+
+            <div class="spending-item">
+                <div class="spending-info">
+                    <span>📦 Others</span>
+                    <b>₹1,916</b>
+                </div>
+                <div class="progress">
+                    <div class="other-progress"></div>
+                </div>
+                <small>10% of total expenses</small>
+            </div>
+
+        </section>
+
+
+        <!-- Insights -->
+        <section class="insights">
+
+            <h3>Financial Insights</h3>
+
+            <div class="insight-grid">
+
+                <div class="insight-card">
+                    <div class="insight-icon">💡</div>
+                    <h4>Highest Spending</h4>
+                    <p>
+                        Food & Dining is your highest expense category
+                        this month at ₹5,745.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">📈</div>
+                    <h4>Good Savings</h4>
+                    <p>
+                        You have retained 80% of your income as
+                        savings based on the displayed figures.
+                    </p>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">🎯</div>
+                    <h4>Budget Suggestion</h4>
+                    <p>
+                        Monitor shopping expenses to maintain
+                        better control over your monthly budget.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            © 2026 Trackify. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

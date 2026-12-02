@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <span>Trackify</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="transactions.html">
+                <span>↔</span> Transactions
+            </a>
+
+            <a href="analytics.html">
+                <span>◔</span> Analytics
+            </a>
+
+            <a href="budget.html">
+                <span>▤</span> Budget
+            </a>
+
+            <a href="goals.html">
+                <span>◎</span> Savings Goals
+            </a>
+        </nav>
+
+        <p class="menu-title">GENERAL</p>
+
+        <nav>
+            <a href="profile.html">
+                <span>♙</span> Profile
+            </a>
+
+            <a href="settings.html">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user">
+                <div class="user-icon">A</div>
+                <div>
+                    <h4>Alex Morgan</h4>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+
+            <a href="home.html" class="logout">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="date">📅 December 2026</span>
+                <div class="notification">♧</div>
+                <div class="profile-icon">A</div>
+            </div>
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="card balance">
+                <div class="card-top">
+                    <span>Total Balance</span>
+                    <div class="card-icon">₹</div>
+                </div>
+                <h1>₹75,850</h1>
+                <p class="positive">↗ 12.5% <span>from last month</span></p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Total Income</span>
+                    <div class="card-icon income-icon">↙</div>
+                </div>
+                <h1>₹95,000</h1>
+                <p class="positive">↗ 8.2% <span>from last month</span></p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <div class="card-icon expense-icon">↗</div>
+                </div>
+                <h1>₹19,150</h1>
+                <p class="negative">↗ 3.4% <span>from last month</span></p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span>Total Savings</span>
+                    <div class="card-icon savings-icon">◎</div>
+                </div>
+                <h1>₹30,000</h1>
+                <p class="positive">↗ 15.8% <span>from last month</span></p>
+            </div>
+
+        </section>
+
+
+        <!-- Charts Section -->
+        <section class="content-grid">
+
+            <!-- Expense Chart -->
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Expense Overview</h3>
+                        <p>Your income and expenses throughout the year</p>
+                    </div>
+
+                    <select>
+                        <option>Last 6 Months</option>
+                        <option>Last 12 Months</option>
+                    </select>
+                </div>
+
+                <div class="chart">
+                    <div class="y-axis">
+                        <span>₹50k</span>
+                        <span>₹40k</span>
+                        <span>₹30k</span>
+                        <span>₹20k</span>
+                        <span>₹10k</span>
+                        <span>₹0</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="grid-lines">
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:75%"></div>
+                            <div class="bar expense" style="height:35%"></div>
+                            <span>Jul</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:85%"></div>
+                            <div class="bar expense" style="height:45%"></div>
+                            <span>Aug</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:65%"></div>
+                            <div class="bar expense" style="height:30%"></div>
+                            <span>Sep</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:90%"></div>
+                            <div class="bar expense" style="height:50%"></div>
+                            <span>Oct</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:78%"></div>
+                            <div class="bar expense" style="height:40%"></div>
+                            <span>Nov</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar income" style="height:95%"></div>
+                            <div class="bar expense" style="height:42%"></div>
+                            <span>Dec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-legend">
+                    <span><i class="legend-income"></i> Income</span>
+                    <span><i class="legend-expense"></i> Expenses</span>
+                </div>
+            </div>
+
+
+            <!-- Category Breakdown -->
+            <div class="panel category-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Expense Categories</h3>
+                        <p>Spending distribution</p>
+                    </div>
+                    <span class="more">•••</span>
+                </div>
+
+                <div class="donut">
+                    <div class="donut-center">
+                        <strong>₹19,150</strong>
+                        <small>Total Spent</small>
+                    </div>
+                </div>
+
+                <div class="category-list">
+                    <div><i class="food"></i> Food <b>30%</b></div>
+                    <div><i class="transport"></i> Transport <b>20%</b></div>
+                    <div><i class="shopping"></i> Shopping <b>25%</b></div>
+                    <div><i class="bills"></i> Bills <b>15%</b></div>
+                    <div><i class="other"></i> Others <b>10%</b></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Section -->
+        <section class="bottom-grid">
+
+            <!-- Recent Transactions -->
+            <div class="panel transactions">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Your latest financial activities</p>
+                    </div>
+
+                    <a href="transactions.html">View All →</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TRANSACTION</th>
+                                <th>CATEGORY</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <span class="transaction-icon food-bg">🍔</span>
+                                        <b>Food & Dining</b>
+                                    </div>
+                                </td>
+                                <td>Food</td>
+                                <td>Dec 02, 2026</td>
+                                <td class="debit">-₹850</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <span class="transaction-icon salary-bg">💼</span>
+                                        <b>Monthly Salary</b>
+                                    </div>
+                                </td>
+                                <td>Income</td>
+                                <td>Dec 01, 2026</td>
+                                <td class="credit">+₹50,000</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <span class="transaction-icon travel-bg">🚕</span>
+                                        <b>Travel Expense</b>
+                                    </div>
+                                </td>
+                                <td>Transport</td>
+                                <td>Nov 30, 2026</td>
+                                <td class="debit">-₹1,200</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="transaction-name">
+                                        <span class="transaction-icon shop-bg">🛍️</span>
+                                        <b>Online Shopping</b>
+                                    </div>
+                                </td>
+                                <td>Shopping</td>
+                                <td>Nov 28, 2026</td>
+                                <td class="debit">-₹2,500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- Budget Progress -->
+            <div class="panel budget-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Monthly Budget</h3>
+                        <p>December spending limit</p>
+                    </div>
+                    <span class="more">•••</span>
+                </div>
+
+                <div class="budget-total">
+                    <h2>₹19,150 <small>/ ₹30,000</small></h2>
+                    <p>You have ₹10,850 remaining</p>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <div class="budget-labels">
+                    <span>64% used</span>
+                    <span>100%</span>
+                </div>
+
+                <div class="budget-message">
+                    <span>✓</span>
+                    <p>You're doing great! You're within your monthly budget.</p>
+                </div>
+
+                <a href="budget.html" class="budget-btn">Manage Budget →</a>
+            </div>
+
+        </section>
+
+
+        <!-- Add Transaction -->
+        <div class="add-transaction">
+            <div>
+                <h3>Keep your finances up to date!</h3>
+                <p>Record your latest income or expense.</p>
+            </div>
+
+            <a href="add-transaction.html">+ Add Transaction</a>
+        </div>
+
+        <footer>
+            © 2026 Trackify. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+

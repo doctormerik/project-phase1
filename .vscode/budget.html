@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify - Budget Management</title>
+    <link rel="stylesheet" href="budget.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">₹ Trackify</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="budget.html" class="active">Budget</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <a href="home.html" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Budget Management</h1>
+                <p>Plan your spending and manage your money wisely.</p>
+            </div>
+
+            <div class="user">
+                <span>Welcome Back!</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- Budget Summary -->
+        <section class="summary">
+
+            <div class="card">
+                <p>Total Monthly Budget</p>
+                <h2 id="totalBudget">₹30,000</h2>
+                <span>Planned spending</span>
+            </div>
+
+            <div class="card">
+                <p>Total Spent</p>
+                <h2 id="totalSpent">₹18,500</h2>
+                <span class="red">Amount used</span>
+            </div>
+
+            <div class="card">
+                <p>Remaining Budget</p>
+                <h2 id="remaining">₹11,500</h2>
+                <span class="green">Available balance</span>
+            </div>
+
+        </section>
+
+        <!-- Overall Progress -->
+        <section class="overall">
+            <div class="section-heading">
+                <h2>Overall Budget Usage</h2>
+                <span id="overallPercent">62% Used</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" id="overallBar"
+                     style="width:62%"></div>
+            </div>
+
+            <p>Keep track of your monthly spending to stay within your budget.</p>
+        </section>
+
+        <!-- Category Budgets -->
+        <section class="budget-section">
+
+            <div class="section-heading">
+                <h2>Category-wise Budgets</h2>
+                <button onclick="addBudget()">+ Add Budget</button>
+            </div>
+
+            <div class="budget-grid" id="budgetGrid">
+
+                <div class="budget-card" data-category="Food & Dining"
+                     data-limit="8000" data-spent="5200">
+                    <div class="budget-top">
+                        <div>
+                            <h3>🍔 Food & Dining</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹5,200 <small>/ ₹8,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:65%"></div>
+                    </div>
+                    <p class="remaining-text">₹2,800 remaining</p>
+                </div>
+
+                <div class="budget-card" data-category="Transportation"
+                     data-limit="5000" data-spent="3000">
+                    <div class="budget-top">
+                        <div>
+                            <h3>🚗 Transportation</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹3,000 <small>/ ₹5,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:60%"></div>
+                    </div>
+                    <p class="remaining-text">₹2,000 remaining</p>
+                </div>
+
+                <div class="budget-card" data-category="Shopping"
+                     data-limit="6000" data-spent="4500">
+                    <div class="budget-top">
+                        <div>
+                            <h3>🛍️ Shopping</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹4,500 <small>/ ₹6,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:75%"></div>
+                    </div>
+                    <p class="remaining-text">₹1,500 remaining</p>
+                </div>
+
+                <div class="budget-card" data-category="Entertainment"
+                     data-limit="3000" data-spent="2500">
+                    <div class="budget-top">
+                        <div>
+                            <h3>🎬 Entertainment</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹2,500 <small>/ ₹3,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:83.33%"></div>
+                    </div>
+                    <p class="remaining-text">₹500 remaining</p>
+                </div>
+
+                <div class="budget-card" data-category="Bills & Utilities"
+                     data-limit="5000" data-spent="3300">
+                    <div class="budget-top">
+                        <div>
+                            <h3>💡 Bills & Utilities</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹3,300 <small>/ ₹5,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:66%"></div>
+                    </div>
+                    <p class="remaining-text">₹1,700 remaining</p>
+                </div>
+
+                <div class="budget-card" data-category="Healthcare"
+                     data-limit="3000" data-spent="0">
+                    <div class="budget-top">
+                        <div>
+                            <h3>🏥 Healthcare</h3>
+                            <p>Monthly spending limit</p>
+                        </div>
+                        <button class="edit-btn"
+                                onclick="editBudget(this)">Edit</button>
+                    </div>
+                    <h2>₹0 <small>/ ₹3,000</small></h2>
+                    <div class="progress">
+                        <div class="progress-fill" style="width:0%"></div>
+                    </div>
+                    <p class="remaining-text">₹3,000 remaining</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Trackify | Personal Expense Analyzer
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    function updateSummary() {
+        const cards = document.querySelectorAll(".budget-card");
+
+        let totalBudget = 0;
+        let totalSpent = 0;
+
+        cards.forEach(card => {
+            totalBudget += Number(card.dataset.limit);
+            totalSpent += Number(card.dataset.spent);
+        });
+
+        const remaining = totalBudget - totalSpent;
+        const percent = totalBudget > 0
+            ? Math.round(totalSpent / totalBudget * 100) : 0;
+
+        document.getElementById("totalBudget").textContent =
+            "₹" + totalBudget.toLocaleString("en-IN");
+
+        document.getElementById("totalSpent").textContent =
+            "₹" + totalSpent.toLocaleString("en-IN");
+
+        document.getElementById("remaining").textContent =
+            "₹" + remaining.toLocaleString("en-IN");
+
+        document.getElementById("overallPercent").textContent =
+            percent + "% Used";
+
+        document.getElementById("overallBar").style.width =
+            Math.min(percent, 100) + "%";
+    }
+
+    function editBudget(button) {
+        const card = button.closest(".budget-card");
+        const currentLimit = Number(card.dataset.limit);
+
+        const newLimit = prompt(
+            "Enter new budget limit:",
+            currentLimit
+        );
+
+        if (newLimit === null) return;
+
+        const amount = Number(newLimit);
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid budget amount.");
+            return;
+        }
+
+        card.dataset.limit = amount;
+        updateCard(card);
+        updateSummary();
+    }
+
+    function updateCard(card) {
+        const limit = Number(card.dataset.limit);
+        const spent = Number(card.dataset.spent);
+        const remaining = limit - spent;
+        const percent = limit > 0 ? spent / limit * 100 : 0;
+
+        card.querySelector("h2").innerHTML =
+            "₹" + spent.toLocaleString("en-IN") +
+            " <small>/ ₹" + limit.toLocaleString("en-IN") + "</small>";
+
+        card.querySelector(".progress-fill").style.width =
+            Math.min(percent, 100) + "%";
+
+        card.querySelector(".remaining-text").textContent =
+            remaining >= 0
+                ? "₹" + remaining.toLocaleString("en-IN") + " remaining"
+                : "₹" + Math.abs(remaining).toLocaleString("en-IN") +
+                  " over budget";
+
+        card.querySelector(".progress-fill").style.background =
+            percent >= 100 ? "#e74c3c" :
+            percent >= 80 ? "#f39c12" : "#2878e8";
+    }
+
+    function addBudget() {
+        const category = prompt("Enter budget category:");
+        if (!category || !category.trim()) return;
+
+        const amount = Number(prompt("Enter monthly budget amount:"));
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+
+        const grid = document.getElementById("budgetGrid");
+
+        const card = document.createElement("div");
+        card.className = "budget-card";
+        card.dataset.category = category.trim();
+        card.dataset.limit = amount;
+        card.dataset.spent = 0;
+
+        card.innerHTML = `
+            <div class="budget-top">
+                <div>
+                    <h3>${escapeHTML(category.trim())}</h3>
+                    <p>Monthly spending limit</p>
+                </div>
+                <button class="edit-btn"
+                        onclick="editBudget(this)">Edit</button>
+            </div>
+            <h2>₹0 <small>/ ₹${amount.toLocaleString("en-IN")}</small></h2>
+            <div class="progress">
+                <div class="progress-fill" style="width:0%"></div>
+            </div>
+            <p class="remaining-text">
+                ₹${amount.toLocaleString("en-IN")} remaining
+            </p>
+        `;
+
+        grid.appendChild(card);
+        updateSummary();
+    }
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    updateSummary();
+</script>
+
+</body>
+</html>

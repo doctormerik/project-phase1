@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">₹ Trackify</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="budget.html">Budget</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="profile.html">Profile</a>
+            <a href="settings.html" class="active">Settings</a>
+        </nav>
+
+        <a href="home.html" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Settings</h1>
+                <p>Customize your Trackify experience.</p>
+            </div>
+
+            <div class="user">
+                <span>Welcome Back!</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- General Settings -->
+        <section class="settings-card">
+            <div class="section-heading">
+                <h2>⚙️ General Preferences</h2>
+                <p>Manage your application preferences.</p>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Currency</h3>
+                    <p>Select your preferred currency.</p>
+                </div>
+
+                <select id="currency">
+                    <option value="INR">₹ Indian Rupee (INR)</option>
+                    <option value="USD">$ US Dollar (USD)</option>
+                    <option value="EUR">€ Euro (EUR)</option>
+                    <option value="GBP">£ British Pound (GBP)</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Date Format</h3>
+                    <p>Choose how dates are displayed.</p>
+                </div>
+
+                <select id="dateFormat">
+                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Notification Settings -->
+        <section class="settings-card">
+            <div class="section-heading">
+                <h2>🔔 Notifications</h2>
+                <p>Choose which notifications you want to receive.</p>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Email Notifications</h3>
+                    <p>Receive updates through email.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="emailNotifications" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Budget Alerts</h3>
+                    <p>Get notified when spending approaches your limit.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="budgetAlerts" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Monthly Reports</h3>
+                    <p>Receive monthly expense summaries.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="monthlyReports">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Appearance Settings -->
+        <section class="settings-card">
+            <div class="section-heading">
+                <h2>🎨 Appearance</h2>
+                <p>Customize the appearance of your application.</p>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Theme</h3>
+                    <p>Choose your preferred display theme.</p>
+                </div>
+
+                <select id="theme">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Security Settings -->
+        <section class="settings-card">
+            <div class="section-heading">
+                <h2>🔒 Security</h2>
+                <p>Manage your account password.</p>
+            </div>
+
+            <form id="passwordForm">
+
+                <div class="password-grid">
+
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword"
+                               placeholder="Enter current password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword"
+                               placeholder="Enter new password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm new password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="update-btn">
+                    Update Password
+                </button>
+
+                <p id="passwordMessage"></p>
+            </form>
+        </section>
+
+        <!-- Account Settings -->
+        <section class="settings-card danger-card">
+            <div class="section-heading">
+                <h2>⚠️ Account Management</h2>
+                <p>Manage your account actions.</p>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Logout</h3>
+                    <p>Sign out from your Trackify account.</p>
+                </div>
+
+                <a href="home.html" class="logout-btn">Logout</a>
+            </div>
+        </section>
+
+        <div class="save-container">
+            <button class="save-btn" onclick="saveSettings()">
+                Save Settings
+            </button>
+            <p id="saveMessage"></p>
+        </div>
+
+        <footer>
+            © 2026 Trackify | Personal Expense Analyzer
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const settingIds = [
+        "currency",
+        "dateFormat",
+        "emailNotifications",
+        "budgetAlerts",
+        "monthlyReports",
+        "theme"
+    ];
+
+    function saveSettings() {
+        const settings = {};
+
+        settingIds.forEach(id => {
+            const element = document.getElementById(id);
+
+            settings[id] = element.type === "checkbox"
+                ? element.checked
+                : element.value;
+        });
+
+        localStorage.setItem(
+            "trackifySettings",
+            JSON.stringify(settings)
+        );
+
+        applyTheme(settings.theme);
+
+        const message = document.getElementById("saveMessage");
+        message.textContent = "Settings saved successfully!";
+        message.style.color = "#20a36b";
+    }
+
+    function loadSettings() {
+        const saved = localStorage.getItem("trackifySettings");
+
+        if (!saved) return;
+
+        const settings = JSON.parse(saved);
+
+        settingIds.forEach(id => {
+            if (settings[id] === undefined) return;
+
+            const element = document.getElementById(id);
+
+            if (element.type === "checkbox") {
+                element.checked = settings[id];
+            } else {
+                element.value = settings[id];
+            }
+        });
+
+        applyTheme(settings.theme || "light");
+    }
+
+    function applyTheme(theme) {
+        document.body.classList.toggle(
+            "dark-theme",
+            theme === "dark"
+        );
+    }
+
+    document.getElementById("theme").addEventListener(
+        "change",
+        function() {
+            applyTheme(this.value);
+        }
+    );
+
+    document.getElementById("passwordForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const current = document.getElementById(
+                "currentPassword").value;
+
+            const newPassword = document.getElementById(
+                "newPassword").value;
+
+            const confirm = document.getElementById(
+                "confirmPassword").value;
+
+            const message = document.getElementById(
+                "passwordMessage");
+
+            if (newPassword.length < 8) {
+                message.textContent =
+                    "New password must contain at least 8 characters.";
+                message.style.color = "#e74c3c";
+                return;
+            }
+
+            if (newPassword !== confirm) {
+                message.textContent =
+                    "New passwords do not match.";
+                message.style.color = "#e74c3c";
+                return;
+            }
+
+            message.textContent =
+                "Password form validated. Connect authentication to update your password.";
+            message.style.color = "#20a36b";
+
+            this.reset();
+        });
+
+    loadSettings();
+</script>
+
+</body>
+</html>

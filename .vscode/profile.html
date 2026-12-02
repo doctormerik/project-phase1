@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackify - User Profile</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">₹ Trackify</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="budget.html">Budget</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <a href="home.html" class="logout">Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account details.</p>
+            </div>
+
+            <div class="user">
+                <span>Welcome Back!</span>
+                <div class="avatar">U</div>
+            </div>
+        </header>
+
+        <!-- Profile Overview -->
+        <section class="profile-overview">
+            <div class="profile-picture" id="profilePicture">U</div>
+
+            <div class="profile-info">
+                <h2 id="displayName">User Name</h2>
+                <p id="displayEmail">user@example.com</p>
+                <span class="account-status">● Active Account</span>
+            </div>
+
+            <label for="photoInput" class="photo-btn">
+                Change Photo
+            </label>
+
+            <input type="file" id="photoInput"
+                   accept="image/*" hidden>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="profile-section">
+
+            <div class="section-heading">
+                <h2>Personal Information</h2>
+                <p>Update your personal details below.</p>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               value="User Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               value="user@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone"
+                               placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupation">Occupation</label>
+                        <input type="text" id="occupation"
+                               placeholder="Enter occupation">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3"
+                                  placeholder="Enter your address"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="cancel-btn">
+                        Reset
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+                <p id="message" class="message"></p>
+
+            </form>
+        </section>
+
+        <!-- Account Information -->
+        <section class="account-section">
+            <h2>Account Information</h2>
+
+            <div class="account-details">
+                <div>
+                    <span>Account Type</span>
+                    <strong>Personal Account</strong>
+                </div>
+
+                <div>
+                    <span>Account Status</span>
+                    <strong class="status">Active</strong>
+                </div>
+
+                <div>
+                    <span>Member Since</span>
+                    <strong>December 2026</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Trackify | Personal Expense Analyzer
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const profileForm = document.getElementById("profileForm");
+    const message = document.getElementById("message");
+
+    profileForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (!name || !email) {
+            message.textContent = "Please fill in all required fields.";
+            message.style.color = "#e74c3c";
+            return;
+        }
+
+        document.getElementById("displayName").textContent = name;
+        document.getElementById("displayEmail").textContent = email;
+
+        const picture = document.getElementById("profilePicture");
+
+        if (!picture.querySelector("img")) {
+            picture.textContent = name.charAt(0).toUpperCase();
+        }
+
+        message.textContent = "Profile updated successfully!";
+        message.style.color = "#20a36b";
+    });
+
+    document.getElementById("photoInput")
+        .addEventListener("change", function() {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image.");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Please select an image smaller than 2 MB.");
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                const picture = document.getElementById("profilePicture");
+
+                picture.innerHTML = "";
+
+                const img = document.createElement("img");
+                img.src = event.target.result;
+                img.alt = "Profile picture";
+
+                picture.appendChild(img);
+            };
+
+            reader.readAsDataURL(file);
+        });
+</script>
+
+</body>
+</html>
